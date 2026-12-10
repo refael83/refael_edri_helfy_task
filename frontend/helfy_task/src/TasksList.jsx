@@ -42,6 +42,24 @@ const settings = {
     slidesToScroll: 1 
   };
 
+  const onDeleteTask = async (taskId) => {
+    try {
+        const response = await fetch(`http://localhost:4000/api/tasks/${taskId}`, {
+            method: 'DELETE'
+        });
+
+        if (!response.ok) {
+            throw new Error('Failed to delete task');
+        }
+
+        setTasks(tasks.filter(task => task.id !== taskId));
+    } catch (error) {
+        setError(error.message);
+    }
+};
+
+
+
 return (
     <div>
         <h1>Tasks List</h1>
@@ -56,7 +74,9 @@ return (
                         <p>Status: {task.completed ? 'Completed' : 'Pending' }</p>
                         <p> Created: {task.createdAt}</p>
                         <p> Priority: {task.priority }</p>
+                        <button onClick={() => onDeleteTask(task.id)}>Delete</button>
                     </div>
+
                 ))}
             </Slider>
         )}
