@@ -58,6 +58,24 @@ const settings = {
     }
 };
 
+const onToggleTask = async (taskId) => {
+    try {
+        const response = await fetch(`http://localhost:4000/api/tasks/${taskId}/toggle`, {
+            method: 'PATCH'
+        });
+
+        if (!response.ok) {
+            throw new Error('Failed to toggle task');
+        }
+        
+        setTasks(tasks.map(task => 
+            task.id === taskId ? { ...task, completed: !task.completed } : task
+        ));
+    } catch (error) {
+        setError(error.message);
+    }
+}
+
 
 
 return (
@@ -75,6 +93,7 @@ return (
                         <p> Created: {task.createdAt}</p>
                         <p> Priority: {task.priority }</p>
                         <button onClick={() => onDeleteTask(task.id)}>Delete</button>
+                        <button onClick={() => onToggleTask(task.id)}>Toggle</button>
                     </div>
 
                 ))}
